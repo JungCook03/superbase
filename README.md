@@ -56,7 +56,7 @@ Mở http://localhost:5500 (đăng nhập; nếu mở 127.0.0.1 sẽ tự chuy�
 |---|---|
 | Sign up | `db.auth.signUp({ email, password })` |
 | Login | `db.auth.signInWithPassword({ email, password })` |
-| Logout | `db.auth.signOut()` |
+| Logout | `db.auth.signOut({ scope: "local" })` (chỉ đăng xuất trên trình duyệt này; mặc định `"global"` sẽ đăng xuất mọi thiết bị) |
 | Theo dõi phiên | `db.auth.onAuthStateChange(callback)` |
 | Create | `db.from("students").insert(student).select()` |
 | Read | `db.from("students").select("id, name, subject, score").order("id")` |
@@ -74,7 +74,16 @@ Mở http://localhost:5500 (đăng nhập; nếu mở 127.0.0.1 sẽ tự chuy�
 | user_id | uuid | Người tạo, tự điền bằng `auth.uid()` |
 | created_at | timestamptz | Tự điền |
 
-Mỗi tài khoản chỉ xem, sửa, xóa được sinh viên do chính mình tạo.
+Ghi chú về thiết kế:
+
+- **Mỗi dòng là điểm của một sinh viên ở một môn.** Đề yêu cầu `student (id, name, subject, score)` nên giữ đúng 1 bảng;
+  một sinh viên học 3 môn sẽ có 3 dòng (cùng `name`, khác `subject`).
+- **`id` do database tự sinh**, là mã của dòng dữ liệu, không phải mã sinh viên do người dùng nhập.
+  Dãy số tự tăng dùng chung cho mọi tài khoản, nên mỗi tài khoản sẽ thấy id không liền nhau
+  (ví dụ tài khoản B có thể bắt đầu từ 7). Đây là hành vi bình thường của PostgreSQL identity, không phải lỗi.
+- **Mỗi tài khoản chỉ xem, sửa, xóa được sinh viên do chính mình tạo.** Đề không bắt buộc điều này;
+  demo chọn cách này để minh họa Row Level Security: việc chặn nằm trong database (cột `user_id` + policy),
+  nên dù gọi thẳng API bằng publishable key cũng không đọc hay sửa được dữ liệu của người khác.
 
 ## 6. Kiểm tra phân quyền
 
