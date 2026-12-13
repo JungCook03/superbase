@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Quản lý điểm sinh viên</h1>
+  </header>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section class="card narrow">
+      <h2>Đăng ký</h2>
+      <form id="signup-form">
+        <label>Email
+          <input id="email" type="email" required autocomplete="email">
+        </label>
+        <label>Mật khẩu (ít nhất 6 ký tự)
+          <input id="password" type="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <label>Nhập lại mật khẩu
+          <input id="password2" type="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <div class="actions">
+          <button type="submit" id="signup-btn" disabled>Đăng ký</button>
+        </div>
+      </form>
+      <p>Đã có tài khoản? <a href="index.html">Đăng nhập</a></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>
